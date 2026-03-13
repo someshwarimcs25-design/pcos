@@ -1,0 +1,85 @@
+--- Follicle Count Diagnostics ---
+Image: 164_jpg.rf.f2b272f698770f5cbf2e83a639071ec9.jpg | Count: 8
+Image: 353_jpg.rf.00463013cee42b85b386e998314035fe.jpg | Count: 8
+Image: Image_002_jpg.rf.f184ddd673e4ad35762f5585b9033696.jpg | Count: 3
+Image: Image_020_jpg.rf.76ef95aaf9f5966bb5e260474c98b3b0.jpg | Count: 8
+Image: Image_028_jpg.rf.ff5f42367f7ecc959ba065447ed6fa0a.jpg | Count: 3
+Image: Image_042_jpg.rf.4ec99083f6fa82634c861dc381c9dfce.jpg | Count: 8
+Image: Image_050_jpg.rf.d8331f2e9785aef1322aa5e18272b596.jpg | Count: 6
+Image: Image_055_jpg.rf.0775e2361db5f125fea55d0dfb6c41a2.jpg | Count: 7
+Image: Image_058_jpg.rf.22434014239c83ba402c4f3d080adafb.jpg | Count: 2
+Image: Image_063_jpg.rf.a0db840534e84d2a2513ca3662c17c5b.jpg | Count: 7
+Image: Image_076_jpg.rf.3f201d9fcdf412d8f7a35670354523ef.jpg | Count: 8
+Image: Image_087_jpg.rf.7aefc36838e2137afd63eec27ceef7f0.jpg | Count: 7
+Image: Image_098_jpg.rf.4c9378b76c00620a4faf869ea5275de0.jpg | Count: 1
+Image: Image_1016_jpg.rf.d87c69076680384b32540aa9dce235e3.jpg | Count: 8
+Image: Image_1021_jpg.rf.4de2f66459066c7300bb3e36f2ac29bc.jpg | Count: 8
+Image: Image_106_jpg.rf.8e455b2f1beaa3ff66c08db8e1e6fec1.jpg | Count: 10
+Image: Image_115_jpg.rf.735e576e2e2feabb931b6835657342d8.jpg | Count: 8
+Image: Image_126_jpg.rf.57283a6a4acc5a9dbb4d93a9a723a283.jpg | Count: 8
+Image: Image_142_jpg.rf.e4cd5dcc415b63df25344239934e1fcc.jpg | Count: 5
+Image: Image_144_jpg.rf.5bf7567a17be7daeca723036f4bd95b5.jpg | Count: 8
+
+
+--- Extensive Diagnostic Scan (Limit 500/split) ---
+FOUND HIGH: Split: test     | Image: image10072_jpg.rf.40d133aa50fd43b15cb907a0fa4b78ea.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_047_jpg.rf.783eee0e1a302a80248a9ca598a40d53.jpg | Count: 15
+FOUND HIGH: Split: test     | Image: Image_Rotate_067_jpg.rf.dc748690351bb7161dee3b9d996c588e.jpg | Count: 11
+FOUND HIGH: Split: test     | Image: Image_Rotate_068_jpg.rf.6b7ac6100dede2af231d815697ce88c8.jpg | Count: 11
+FOUND HIGH: Split: test     | Image: Image_Rotate_118_jpg.rf.d853800f1d13a4efc1175a4bedc580b1.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_156_jpg.rf.1cf8c70f7f4d20ad611fc857884cfd4c.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_275_jpg.rf.19e84316260b86d0bd3757a8a1aa0066.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_315_jpg.rf.d874fbf65b753ae03bb631c8fcd23066.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_329_jpg.rf.7ae73db9bf953237af3aba27215f428a.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_333_jpg.rf.f56f31015352c315e03895c55d502b29.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_348_jpg.rf.a3bde5d25bedf696cab00eda8fdac0df.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_349_jpg.rf.ff61f1f6513b061f55abc802116b9df3.jpg | Count: 14
+FOUND HIGH: Split: test     | Image: Image_Rotate_397_jpg.rf.e576be5d075efadee142e04c7c70ebd1.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_014_jpg.rf.80416ea11e32a36fec96439a785d3ae0.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_125_jpg.rf.ef56e9ad6a9df048d55831bd91091ceb.jpg | Count: 18
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_138_jpg.rf.f9d148c3b7ff8712183d4e55f74256c8.jpg | Count: 15
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_150_jpg.rf.fe3ce94a98afb3ef84fb8593c961872c.jpg | Count: 14
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_167_jpg.rf.d2997e684968c105aca5f21765fd8524.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_168_jpg.rf.dc889acd9e7e86ac2276e1c1e19d73e6.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_179_jpg.rf.fa83c05339e1b6bbc2a1f718439d3c20.jpg | Count: 15
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_193_jpg.rf.ee5d84609f034d7108f9926ae6bf9dbd.jpg | Count: 14
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_203_jpg.rf.4a91da837e3394ccc034ce60a8367fa4.jpg | Count: 13
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_225_jpg.rf.cdf2a408751b0ca47d5762bf65aba8db.jpg | Count: 12
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_242_jpg.rf.6b32565a1b1a1b457261afe34d27c8d0.jpg | Count: 15
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_301_jpg.rf.8c7778cda95434670a6918f3bd52e18c.jpg | Count: 11
+FOUND HIGH: Split: test     | Image: Image_Rotate_Rotate_Right_337_jpg.rf.0e0e509190971e1d7e1d887c94092683.jpg | Count: 17
+FOUND HIGH: Split: valid    | Image: Image_Rotate_003_jpg.rf.8463559c2c5d7866a3d52b85351ade47.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_014_jpg.rf.616f04b653a0e171067458eb271af095.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_020_jpg.rf.8d80d05aa34c5683df6da7e0c5b5f833.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_025_jpg.rf.f2bb70f5213b84e6d55a310534a352cd.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_043_jpg.rf.64482c65a742e308d2fcd1e4645a1c52.jpg | Count: 14
+FOUND HIGH: Split: valid    | Image: Image_Rotate_054_jpg.rf.c2d57fb4f832b075e1b5431625b45b1d.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_063_jpg.rf.2e134cae1c2e3f610dd28e5984583f62.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_075_jpg.rf.241d1e5cc701ac40d7d61c9c4249d5fa.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_088_jpg.rf.f4e14754c1d1ba3bc0a345fa20467106.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_127_jpg.rf.cd63008b6a9c091609a688bff8e6fd01.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_133_jpg.rf.0a9e589c89a9bf20cc1887c3f923a3b2.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_203_jpg.rf.840b7ba7a793adfd4fc43a5e66a4d916.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_220_jpg.rf.9cb6a7f309a2529676a568c159eec84f.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_232_jpg.rf.b5d51bb04ab553bcb6166b476beb9e97.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_244_jpg.rf.02e6d071e891e8e644f23ff853f2d0da.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_251_jpg.rf.34221931125c21d187f48ece548a5a53.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_334_jpg.rf.d7bc499b606f929d71d3a6a3503bfb9e.jpg | Count: 13
+FOUND HIGH: Split: valid    | Image: Image_Rotate_338_jpg.rf.b939eacef2415831f7405cbc60e2b8e3.jpg | Count: 14
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_007_jpg.rf.8b04920ed32e115d3617df4229334c8c.jpg | Count: 16
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_018_jpg.rf.c329dec4af909208a7160d4d0328ed9e.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_026_jpg.rf.c41161f63c988deb5d42e0f84898f290.jpg | Count: 14
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_049_jpg.rf.e358598b8b5b0085c3cbde6539bf0ac6.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_072_jpg.rf.81ce2222732762da5d095b311201e201.jpg | Count: 15
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_083_jpg.rf.2c0421842428b1592a35c96a328afd6a.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_126_jpg.rf.db62cf7776dda953ebc0d20a18f00568.jpg | Count: 20
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_146_jpg.rf.1c1b8ee913c0bb8b67dcede558edbdf6.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_164_jpg.rf.28fb8991e8dac86c490ddcfa17ba9c51.jpg | Count: 11
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_183_jpg.rf.c1565f337fb9b9cf34cadc650d268640.jpg | Count: 15
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_184_jpg.rf.3248b161a9a5cc1cfafdfcb97bb20169.jpg | Count: 14
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_187_jpg.rf.fbd9a0dd84f1b4d93acc6bdb24dd2ab8.jpg | Count: 18
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_198_jpg.rf.f98eabd9085a9c76ffdd13a62628f9b3.jpg | Count: 15
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_226_jpg.rf.4977ee627cd53bfe1843c8d01057753a.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_252_jpg.rf.97e06d8939cf9b5ab88a19fe1db1780c.jpg | Count: 12
+FOUND HIGH: Split: valid    | Image: Image_Rotate_Rotate_Right_346_jpg.rf.476c8f5e102ce36a8b98d28a42adf98b.jpg | Count: 12
+FOUND HIGH: Split: train    | Image: image10160_jpg.rf.088a8f0b8b2f8fe5da1b3413ec3744f6.jpg | Count: 12

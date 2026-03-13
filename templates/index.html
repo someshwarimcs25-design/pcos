@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOS Diagnosis & Severity Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>PCOS AI Diagnostic Assistant</h1>
+            <p>Advanced Ultrasound Analysis & Severity Assessment</p>
+        </header>
+
+        <main class="glass-card">
+            <div id="uploadArea" class="upload-section">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                </svg>
+                <p>Click or drag your Ovarian Ultrasound image here</p>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+
+            <!-- Preprocessing section moved inside #results below -->
+
+            <div id="loading">
+                <p>Analyzing image structure and computing severity...</p>
+            </div>
+
+            <div id="results" style="display: none; margin-top: 2rem;">
+
+                <!-- Research Comparison Section -->
+                <div class="research-comparison" style="margin-bottom: 2rem;">
+                    <div class="compare-header">
+                        <h3>Steps 1-4: Preprocessing Pipeline</h3>
+                    </div>
+                    <div class="comparison-grid">
+                        <!-- Step 1: Raw -->
+                        <div class="preprocess-card raw">
+                            <div class="preprocess-badge" style="background:#64748b;">STEP 1</div>
+                            <h4>Raw Image</h4>
+                            <img id="rawImgDisplay" src="" alt="Original Image">
+                            <div class="preprocess-meta">
+                                <span class="effect-tag" style="background:#e2e8f0;color:#1e293b;">No Processing</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Median -->
+                        <div class="preprocess-card median">
+                            <div class="preprocess-badge" style="background:#0891b2;">STEP 2</div>
+                            <h4>Median Filter</h4>
+                            <img id="medianImgDisplay" src="" alt="Median Blur Result">
+                            <div class="preprocess-meta">
+                                <span class="effect-tag" style="background:#e0f2fe;color:#0c4a6e;">Noise
+                                    Reduction</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: CLAHE -->
+                        <div class="preprocess-card clahe">
+                            <div class="preprocess-badge" style="background:#7c3aed;">STEP 3</div>
+                            <h4>CLAHE Enhancement</h4>
+                            <img id="claheImgDisplay" src="" alt="CLAHE Result">
+                            <div class="preprocess-meta">
+                                <span class="effect-tag" style="background:#ede9fe;color:#4c1d95;">Contrast Boost</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Anisotropic -->
+                        <div class="preprocess-card anisotropic">
+                            <div class="preprocess-badge" style="background:#059669;">STEP 4</div>
+                            <h4>Anisotropic Diffusion</h4>
+                            <img id="anisImgDisplay" src="" alt="Anisotropic Diffusion Result">
+                            <div class="preprocess-meta">
+                                <span class="effect-tag" style="background:#d1fae5;color:#064e3b;">Edge-Preserving
+                                    Smooth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Step 5: Follicle Detection</h3>
+                        <img id="detImg" src="" alt="Detection Results">
+                        <p class="img-caption">YOLO Detections + Watershed Segmentation</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Step 6: Explained Map (Grad-CAM)</h3>
+                        <img id="camImg" src="" alt="Grad-CAM Results">
+                        <p class="img-caption">Attention Hotspots for Clinical Verification</p>
+                    </div>
+                </div>
+
+                <div id="reportArea" class="severity-report">
+                    <div class="report-header">
+                        <h2>DIAGNOSTIC REPORT</h2>
+                        <div class="report-meta">
+
+                            <span><strong>Analysis Date:</strong> {{ now }}</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <h2 id="severityTitle" style="margin-top: 1rem;">Severity Level: Loading...</h2>
+                    <h3 id="mlPrediction" style="color: var(--primary);">Clinical Prediction: Loading...</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <div class="metric-box">
+                            <strong>Total Follicles:</strong>
+                            <p id="follicleCount">0</p>
+                        </div>
+                        <div class="metric-box">
+                            <strong>Avg Area:</strong>
+                            <p id="avgArea">0 sq px</p>
+                        </div>
+                        <div class="metric-box">
+                            <strong>Avg Diameter:</strong>
+                            <p id="avgDiameter">0 px</p>
+                        </div>
+                        <div class="metric-box">
+                            <strong>Peripheral Ratio:</strong>
+                            <p id="pRatio">0%</p>
+                        </div>
+                    </div>
+
+                    <p id="recommendation" style="margin-top: 1.5rem;">Recommendation text goes here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.onclick = () => fileInput.click();
+
+        // Drag and Drop implementation
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            }, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.style.borderColor = 'var(--primary)';
+                uploadArea.style.background = 'rgba(37, 99, 235, 0.05)';
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.style.borderColor = '#cbd5e1';
+                uploadArea.style.background = 'transparent';
+            }, false);
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files[0]);
+        }, false);
+
+        fileInput.onchange = (e) => {
+            handleFiles(e.target.files[0]);
+        };
+
+        async function handleFiles(file) {
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            document.getElementById('loading').style.display = 'block';
+            // Smoothly scroll to loading if needed, or just keep focus
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                document.getElementById('loading').style.display = 'none';
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.style.display = 'block';
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+                document.getElementById('detImg').src = `/static/results/${data.detection}`;
+                document.getElementById('camImg').src = `/static/results/${data.gradcam}`;
+
+                // Populate Preprocessing Comparison
+                document.getElementById('rawImgDisplay').src = `/static/uploads/${data.original}`;
+                document.getElementById('medianImgDisplay').src = `/static/results/${data.preprocessing.median}`;
+                document.getElementById('claheImgDisplay').src = `/static/results/${data.preprocessing.clahe}`;
+                document.getElementById('anisImgDisplay').src = `/static/results/${data.preprocessing.anisotropic}`;
+
+                const report = data.report;
+                const reportArea = document.getElementById('reportArea');
+                reportArea.className = `severity-report severity-${report.severity.replace(' ', '-')}`;
+
+                document.getElementById('severityTitle').innerText = `Severity Level: ${report.severity}`;
+                document.getElementById('mlPrediction').innerText = `Prediction: ${data.measurements.prediction_label} (${data.measurements.pcos_probability}%)`;
+
+                document.getElementById('follicleCount').innerText = `${report.count}`;
+                document.getElementById('avgArea').innerText = `${data.measurements.avg_area} sq px`;
+                document.getElementById('avgDiameter').innerText = `${data.measurements.avg_diameter} px`;
+                document.getElementById('pRatio').innerText = `${Math.round(data.measurements.peripheral_ratio * 100)}%`;
+
+                document.getElementById('recommendation').innerText = report.recommendation;
+
+            } catch (err) {
+                alert('Analysis failed. Please try again.');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+
+</html>
