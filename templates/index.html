@@ -100,34 +100,75 @@
                     <div class="report-header">
                         <h2>DIAGNOSTIC REPORT</h2>
                         <div class="report-meta">
-
-                            <span><strong>Analysis Date:</strong> {{ now }}</span>
+                            <span><strong>Analysis Date:</strong> <span id="reportDate"></span></span>
                         </div>
                     </div>
                     <hr>
-                    <h2 id="severityTitle" style="margin-top: 1rem;">Severity Level: Loading...</h2>
-                    <h3 id="mlPrediction" style="color: var(--primary);">Clinical Prediction: Loading...</h3>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <!-- NEW: Visual Dashboard Section -->
+                    <div class="dashboard-summary">
+                        <div class="gauge-container">
+                            <svg class="gauge-svg" viewBox="0 0 200 100">
+                                <defs>
+                                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#22c55e" />
+                                        <stop offset="50%" stop-color="#eab308" />
+                                        <stop offset="100%" stop-color="#ef4444" />
+                                    </linearGradient>
+                                </defs>
+                                <path class="gauge-bg" d="M20,90 A80,80 0 0,1 180,90" />
+                                <path id="gaugeFill" class="gauge-fill" d="M20,90 A80,80 0 0,1 180,90" />
+                            </svg>
+                            <div id="gaugeVal" class="gauge-text">0%<br></div>
+                            <div class="gauge-label">PCOS Probability</div>
+                        </div>
+
+                        <div class="timeline-container">
+                            <div class="timeline-header">
+                                <span>Severity Scale</span>
+                                <span id="currentStatusBadge" style="background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem;">STATUS: UNKNOWN</span>
+                            </div>
+                            <div class="timeline-bar">
+                                <div class="timeline-segment segment-Normal"></div>
+                                <div class="timeline-segment segment-Mild-PCOS"></div>
+                                <div class="timeline-segment segment-Moderate-PCOS"></div>
+                                <div class="timeline-segment segment-Severe-PCOS"></div>
+                                <div class="timeline-segment segment-Very-Severe-PCOS"></div>
+                                <div id="timelineMarker" class="timeline-marker"></div>
+                            </div>
+                            <div class="timeline-labels">
+                                <span class="timeline-label active" data-level="Normal">Normal</span>
+                                <span class="timeline-label" data-level="Mild PCOS">Mild</span>
+                                <span class="timeline-label" data-level="Moderate PCOS">Moderate</span>
+                                <span class="timeline-label" data-level="Severe PCOS">Severe</span>
+                                <span class="timeline-label" data-level="Very Severe PCOS">Critical</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 id="severityTitle" style="margin-top: 1rem; display: none;">Severity Level: Loading...</h2>
+                    <h3 id="mlPrediction" style="color: var(--primary); font-size: 1.2rem; margin-bottom: 1.5rem;">Clinical Prediction: Loading...</h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
                         <div class="metric-box">
-                            <strong>Total Follicles:</strong>
+                            <strong>Total Follicles</strong>
                             <p id="follicleCount">0</p>
                         </div>
                         <div class="metric-box">
-                            <strong>Avg Area:</strong>
-                            <p id="avgArea">0 sq px</p>
+                            <strong>Avg Area</strong>
+                            <p id="avgArea">0 px²</p>
                         </div>
                         <div class="metric-box">
-                            <strong>Avg Diameter:</strong>
+                            <strong>Avg Diameter</strong>
                             <p id="avgDiameter">0 px</p>
                         </div>
                         <div class="metric-box">
-                            <strong>Peripheral Ratio:</strong>
+                            <strong>Peripheral Ratio</strong>
                             <p id="pRatio">0%</p>
                         </div>
                     </div>
 
-                    <p id="recommendation" style="margin-top: 1.5rem;">Recommendation text goes here.</p>
+                    <p id="recommendation" style="margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.6; color: #475569; border-left: 4px solid #cbd5e1; padding-left: 1rem;">Recommendation text goes here.</p>
                 </div>
             </div>
         </main>
@@ -171,6 +212,39 @@
             handleFiles(e.target.files[0]);
         };
 
+        function updateSeverityUI(prob, severity) {
+            // Update Gauge
+            const gaugeFill = document.getElementById('gaugeFill');
+            const gaugeVal = document.getElementById('gaugeVal');
+            
+            // stroke-dasharray is 251.2
+            // offset 0 is 100%, offset 251.2 is 0%
+            const offset = 251.2 - (prob / 100) * 251.2;
+            gaugeFill.style.strokeDashoffset = offset;
+            gaugeVal.innerText = `${Math.round(prob)}%`;
+
+            // Update Timeline
+            const marker = document.getElementById('timelineMarker');
+            const statusBadge = document.getElementById('currentStatusBadge');
+            const levels = ["Normal", "Mild PCOS", "Moderate PCOS", "Severe PCOS", "Very Severe PCOS"];
+            const colors = ["#22c55e", "#84cc16", "#f97316", "#ef4444", "#7f1d1d"];
+            
+            const idx = levels.indexOf(severity);
+            if (idx !== -1) {
+                // Marker position: 10% for Normal, 30% for Mild, 50% Moderate, 70% Severe, 90% Very Severe
+                const pos = 10 + (idx * 20);
+                marker.style.left = `${pos}%`;
+                statusBadge.innerText = `STATUS: ${severity.toUpperCase()}`;
+                statusBadge.style.background = colors[idx];
+                statusBadge.style.color = 'white';
+                
+                // Active class for tags
+                document.querySelectorAll('.timeline-label').forEach(el => {
+                    el.classList.toggle('active', el.getAttribute('data-level') === severity);
+                });
+            }
+        }
+
         async function handleFiles(file) {
             if (!file) return;
 
@@ -178,7 +252,6 @@
             formData.append('file', file);
 
             document.getElementById('loading').style.display = 'block';
-            // Smoothly scroll to loading if needed, or just keep focus
 
             try {
                 const response = await fetch('/predict', {
@@ -204,12 +277,15 @@
                 const report = data.report;
                 const reportArea = document.getElementById('reportArea');
                 reportArea.className = `severity-report severity-${report.severity.replace(' ', '-')}`;
+                document.getElementById('reportDate').innerText = new Date().toLocaleString();
 
-                document.getElementById('severityTitle').innerText = `Severity Level: ${report.severity}`;
-                document.getElementById('mlPrediction').innerText = `Prediction: ${data.measurements.prediction_label} (${data.measurements.pcos_probability}%)`;
+                // Update the visual dashboard
+                updateSeverityUI(data.measurements.pcos_probability, report.severity);
+
+                document.getElementById('mlPrediction').innerText = `Clinical Prediction: ${data.measurements.prediction_label} (${data.measurements.pcos_probability}%)`;
 
                 document.getElementById('follicleCount').innerText = `${report.count}`;
-                document.getElementById('avgArea').innerText = `${data.measurements.avg_area} sq px`;
+                document.getElementById('avgArea').innerText = `${data.measurements.avg_area} px²`;
                 document.getElementById('avgDiameter').innerText = `${data.measurements.avg_diameter} px`;
                 document.getElementById('pRatio').innerText = `${Math.round(data.measurements.peripheral_ratio * 100)}%`;
 

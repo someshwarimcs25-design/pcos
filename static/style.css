@@ -173,6 +173,151 @@ h1 {
     border-left: 12px solid #7f1d1d;
 }
 
+/* Dashboard Styles */
+.dashboard-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.gauge-container {
+    position: relative;
+    width: 200px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gauge-svg {
+    width: 200px;
+    height: 100px;
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: #e2e8f0;
+    stroke-width: 20;
+    stroke-linecap: round;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke: url(#gaugeGradient);
+    stroke-width: 20;
+    stroke-linecap: round;
+    stroke-dasharray: 251.2; /* Half circle: 2 * PI * 80 / 2 */
+    stroke-dashoffset: 251.2;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-text {
+  
+    bottom: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-top: 10px;
+}
+
+.gauge-label {
+    font-size: 0.75rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 5px;
+}
+
+.timeline-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.timeline-bar {
+    display: flex;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: visible;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-segment {
+    flex: 1;
+    position: relative;
+}
+
+.timeline-segment::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: rgba(255,255,255,0.5);
+}
+
+.segment-Normal { background: #22c55e; border-radius: 999px 0 0 999px; }
+.segment-Mild-PCOS { background: #84cc16; }
+.segment-Moderate-PCOS { background: #f97316; }
+.segment-Severe-PCOS { background: #ef4444; }
+.segment-Very-Severe-PCOS { background: #7f1d1d; border-radius: 0 999px 999px 0; }
+
+.timeline-marker {
+    position: absolute;
+    top: -8px;
+    left: 0%;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border: 4px solid var(--primary);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: left 1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.timeline-label {
+    font-size: 0.7rem;
+    color: var(--secondary);
+    text-align: center;
+    width: 20%;
+    opacity: 0.6;
+    transition: all 0.3s;
+}
+
+.timeline-label.active {
+    opacity: 1;
+    color: #1e3a8a;
+    font-weight: 700;
+    transform: scale(1.1);
+}
+
 @keyframes fadeInDown {
     from {
         opacity: 0;
